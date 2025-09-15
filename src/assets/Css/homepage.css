@@ -1,0 +1,35 @@
+.Popular-destination span {
+    font-size: xx-large;
+    font-weight: bold;
+}
+
+.choose {
+    font-size: xx-large;
+    font-weight: bold;
+    margin-left: 12%;
+}
+
+.choose span {
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.choose .card-icon {
+    font-size: 3rem;
+    color: #007bff;
+    margin-bottom: 1rem;
+}
+
+.choose .card-custom {
+    text-align: center;
+}
+
+.i-card {
+    width: 400px;
+    height: 299px;
+    border: 1px solid black;
+}
+
+.i-card p {
+    width: 301px;
+}
