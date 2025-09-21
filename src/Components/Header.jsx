@@ -51,10 +51,11 @@ function Header() {
                                         <div className="d-flex gap-3">
                                             <div className="d-flex gap-4">
                                                 <Link to="/"><Button className="nav-btn btn-1">Home</Button></Link>
+                                                <Link to="/admin"><Button className="nav-btn btn-1">Admin</Button></Link>
                                                 <Link to="..."><Button className="nav-btn btn-2">Hotels</Button></Link>
                                                 <Link to="..."><Button className="nav-btn btn-3">Treaks</Button></Link>
                                                 <Link to="/signup"><Button className="nav-btn btn-4">Signup</Button></Link>
-                                                <Link to="/login"><Button className="nav-btn btn-5">Login</Button></Link>
+                                                <Link to="/Login"><Button className="nav-btn btn-5">Login</Button></Link>
                                             </div>
 
                                         </div>

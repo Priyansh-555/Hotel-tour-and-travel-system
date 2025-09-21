@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import LogIn from "pages/LogIn.jsx";
+import LogIn from "pages/Login.jsx";
 import SignUp from "pages/SignUp.jsx";
 import HomePage from "pages/Homepage.jsx";
+import Dashboard from "./Components/Dashboard.jsx";
+
 
 import 'css/App.css'
 
@@ -13,9 +15,13 @@ function App() {
     <>
       <BrowserRouter>
         <Routes >
-          <Route path="/login" element={<LogIn />} />
+          <Route path="/Login" element={<LogIn />} />
           <Route path="/signup" element={<SignUp />} />
         </Routes>
+
+        <Routes>
+        <Route path="/admin" element={<Dashboard />} />
+      </Routes>
 
       
         <Routes>
