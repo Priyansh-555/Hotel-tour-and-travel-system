@@ -13,16 +13,18 @@ export const registerUser = createAsyncThunk(
       });
 
       const data = await res.json();
+
       if (!res.ok) {
-        return rejectWithValue(data.error || "Registration failed");
+        // Expect API to return: { fields: { ... }, error: "..." }
+        return rejectWithValue(data);
       }
+
       return data;
     } catch (error) {
-      return rejectWithValue("Server Error. Please try again later.");
+      return rejectWithValue({ error: "Server Error. Please try again later.", fields: {} });
     }
   }
 );
-
 
 // ----- VERIFY OTP -----
 export const verifyOtp = createAsyncThunk(
@@ -36,16 +38,17 @@ export const verifyOtp = createAsyncThunk(
       });
 
       const data = await res.json();
+
       if (!res.ok) {
         return rejectWithValue(data.error || "OTP verification failed");
       }
-      return data; // can return user info or just success message
+
+      return data;
     } catch (error) {
       return rejectWithValue("Server error. Please try again later.");
     }
   }
 );
-
 
 // ----- LOGIN -----
 export const loginUser = createAsyncThunk(
@@ -59,59 +62,61 @@ export const loginUser = createAsyncThunk(
       });
 
       const data = await res.json();
+
       if (!res.ok) {
         return rejectWithValue(data.error || "Login failed");
       }
-      return data; // usually token + user info
+
+      return data;
     } catch (error) {
       return rejectWithValue("Server Error. Please try again later.");
     }
   }
 );
 
-
-
-
 // ----- SLICE -----
 const authSlice = createSlice({
   name: "auth",
   initialState: {
     loading: false,
-    user: JSON.parse(localStorage.getItem("user")) || null, // keep user logged in
+    user: JSON.parse(localStorage.getItem("user")) || null,
     error: null,
-    success: false,     // ✅ use this only for signup/login
-    otpVerified: false, // ✅ new flag only for OTP
+    fieldErrors: {}, // field-specific errors
+    success: false,
+    otpVerified: false,
   },
   reducers: {
     resetAuth: (state) => {
       state.loading = false;
       state.error = null;
+      state.fieldErrors = {};
       state.success = false;
-      state.otpVerified = false; // ✅ reset OTP flag too
+      state.otpVerified = false;
     },
     logout: (state) => {
       state.user = null;
       localStorage.removeItem("user");
     },
   },
-
   extraReducers: (builder) => {
     // ----- REGISTER -----
     builder
       .addCase(registerUser.pending, (state) => {
         state.loading = true;
         state.error = null;
+        state.fieldErrors = {};
       })
       .addCase(registerUser.fulfilled, (state, action) => {
         state.loading = false;
         state.user = action.payload;
-        state.success = true;  // ✅ signup done
+        state.success = true;
         localStorage.setItem("user", JSON.stringify(action.payload));
       })
       .addCase(registerUser.rejected, (state, action) => {
         state.loading = false;
-        state.error = action.payload;
         state.success = false;
+        state.error = action.payload.error || "Registration failed";
+        state.fieldErrors = action.payload.fields || {};
       })
 
       // ----- LOGIN -----
@@ -121,14 +126,15 @@ const authSlice = createSlice({
       })
       .addCase(loginUser.fulfilled, (state, action) => {
         state.loading = false;
-        state.user = action.payload;
-        state.success = true; // ✅ login done
-        localStorage.setItem("user", JSON.stringify(action.payload));
+        state.user = action.payload.user;
+        state.success = true;
+        localStorage.setItem("user", JSON.stringify(action.payload.user));
+        localStorage.setItem("token", JSON.stringify(action.payload.token));
       })
       .addCase(loginUser.rejected, (state, action) => {
         state.loading = false;
-        state.error = action.payload;
         state.success = false;
+        state.error = action.payload;
       })
 
       // ----- VERIFY OTP -----
@@ -138,14 +144,14 @@ const authSlice = createSlice({
       })
       .addCase(verifyOtp.fulfilled, (state) => {
         state.loading = false;
-        state.otpVerified = true; // ✅ only OTP verified
+        state.otpVerified = true;
       })
       .addCase(verifyOtp.rejected, (state, action) => {
         state.loading = false;
-        state.error = action.payload;
         state.otpVerified = false;
+        state.error = action.payload;
       });
-  }
+  },
 });
 
 export const { resetAuth, logout } = authSlice.actions;

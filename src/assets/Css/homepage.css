@@ -1,35 +1,45 @@
-.Popular-destination span {
-    font-size: xx-large;
-    font-weight: bold;
+/* Destination cards */
+.destination-card {
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .destination-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+  }
+  .destination-img {
+    height: 200px;
+    object-fit: cover;
+  }
+  
+  /* Feature cards */
+  .feature-card {
+    transition: transform 0.3s, box-shadow 0.3s;
+    background: #fff;
+  }
+  .feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 20px rgba(0,0,0,0.15);
+  }
+  
+  /* Typography tweaks */
+  h2 {
+    color: #333;
+  }
+
+  /* Service cards */
+.service-card {
+  transition: transform 0.3s, box-shadow 0.3s;
+  background: #fff;
 }
 
-.choose {
-    font-size: xx-large;
-    font-weight: bold;
-    margin-left: 12%;
+.service-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
 }
 
-.choose span {
-    font-size: 2rem;
-    font-weight: bold;
-}
 
-.choose .card-icon {
-    font-size: 3rem;
-    color: #007bff;
-    margin-bottom: 1rem;
-}
-
-.choose .card-custom {
-    text-align: center;
-}
-
-.i-card {
-    width: 400px;
-    height: 299px;
-    border: 1px solid black;
-}
-
-.i-card p {
-    width: 301px;
+.carousel .carousel-caption {
+  background: rgba(0, 0, 0, 0.4);
+  padding: 10px 20px;
+  border-radius: 10px;
 }

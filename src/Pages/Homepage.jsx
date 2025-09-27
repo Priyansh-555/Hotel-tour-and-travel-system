@@ -1,6 +1,8 @@
 import Header from "@/Components/Header.jsx";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faThumbsUp, faStar, faMoneyBill, faGlobe } from "@fortawesome/free-solid-svg-icons";
+import { faThumbsUp, faStar, faMoneyBill, faGlobe, faPlane, faHotel, faUmbrellaBeach, faRoute } from "@fortawesome/free-solid-svg-icons";
+
+import { Container, Row, Col, Card } from "react-bootstrap";
 
 import paris from "image/paris.jpg";
 import newYork from "image/new-york.avif";
@@ -8,82 +10,123 @@ import mountain from "image/mountain.jpeg";
 import bali from "image/bali.jpeg";
 
 import "css/homepage.css";
+import { Carousel } from "react-bootstrap";
+
 
 export default function HomePage() {
-    return (
-        <>
-            <Header />
-            <div className="container-fluid">
-                <div classname="container">
-                    <div className="Popular-destination m-5">
-                        <span>Popular Destinations</span>
-                        <div className="card-group">
-                            <div className="card gap-4">
-                                <img className="card-img-top" src={paris} alt="Card image cap" />
-                                <div className="card-body">
-                                    <h5 className="card-title">PARIS</h5>
-                                </div>
-                            </div>
-                            <div className="card gap-4">
-                                <img className="card-img-top" src={newYork} alt="Card image cap" />
-                                <div className="card-body">
-                                    <h5 className="card-title">NEW YORK</h5>
-                                </div>
-                            </div>
-                            <div className="card gap-4">
-                                <img className="card-img-top" src={mountain} alt="Card image cap" />
-                                <div className="card-body">
-                                    <h5 className="card-title">MOUNTAIN</h5>
-                                </div>
-                            </div>
-                            <div className="card gap-4">
-                                <img className="card-img-top" src={bali} alt="Card image cap" />
-                                <div className="card-body">
-                                    <h5 className="card-title">BALI</h5>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div className="choose container">
-                        <span>Why Choose Us:</span>
-                        <div className="d-flex gap-4 mt-3 justify-content-center">
+  const destinations = [
+    { img: paris, title: "PARIS" },
+    { img: newYork, title: "NEW YORK" },
+    { img: mountain, title: "MOUNTAIN" },
+    { img: bali, title: "BALI" },
+  ];
 
-                            <div className="i-card card-custom p-3 shadow-sm">
-                                <FontAwesomeIcon icon={faThumbsUp} className="card-icon text-primary" />
-                                <div className="card-body">
-                                    <h5 className="card-title">Best Price</h5>
-                                    <p className="card-text">Unbeatable Prices, Unforgettable Experiences</p>
-                                </div>
-                            </div>
+  const features = [
+    { icon: faThumbsUp, title: "Best Price", text: "Unbeatable Prices, Unforgettable Experiences", color: "primary" },
+    { icon: faStar, title: "Top Rated", text: "Customer satisfaction is our priority", color: "warning" },
+    { icon: faMoneyBill, title: "Affordable", text: "Travel smart, spend less", color: "success" },
+    { icon: faGlobe, title: "Global Destinations", text: "Explore the world with us", color: "info" },
+  ];
 
-                            <div className="i-card card-custom p-3 shadow-sm">
-                                <FontAwesomeIcon icon={faStar} className="card-icon text-warning" />
-                                <div className="card-body">
-                                    <h5 className="card-title">Top Rated</h5>
-                                    <p className="card-text">Customer satisfaction is our priority</p>
-                                </div>
-                            </div>
+  const services = [
+    { icon: faPlane, title: "Flight Booking", text: "Book flights to any destination easily", color: "primary" },
+    { icon: faHotel, title: "Hotel Reservations", text: "Stay in the best hotels at great prices", color: "warning" },
+    { icon: faUmbrellaBeach, title: "Beach Packages", text: "Relax and enjoy exclusive beach experiences", color: "success" },
+    { icon: faRoute, title: "Custom Tours", text: "Tailored tours to fit your schedule and budget", color: "info" },
+  ];
 
-                            <div className="i-card card-custom p-3 shadow-sm">
-                                <FontAwesomeIcon icon={faMoneyBill} className="card-icon text-success" />
-                                <div className="card-body">
-                                    <h5 className="card-title">Affordable</h5>
-                                    <p className="card-text">Travel smart, spend less</p>
-                                </div>
-                            </div>
+  return (
+    <>
+      <Header />
 
-                            <div className="i-card card-custom p-3 shadow-sm">
-                                <FontAwesomeIcon icon={faGlobe} className="card-icon text-info" />
-                                <div className="card-body">
-                                    <h5 className="card-title">Global Destinations</h5>
-                                    <p className="card-text">Explore the world with us</p>
-                                </div>
-                            </div>
+      {/* Carousel Section */}
+      <Container fluid className="mb-3 mt-3">
+        <Carousel>
+          {destinations.map((dest, idx) => (
+            <Carousel.Item key={idx}>
+              <img
+                className="d-block w-100 rounded-4"
+                src={dest.img}
+                alt={dest.title}
+                style={{ height: "400px", objectFit: "cover" }}
+              />
+              <Carousel.Caption>
+                <h3>{dest.title}</h3>
+                <p>Explore {dest.title} with amazing packages!</p>
+              </Carousel.Caption>
+            </Carousel.Item>
+          ))}
+        </Carousel>
+      </Container>
 
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </>
-    )
+      <Container fluid className="py-5 bg-light">
+        {/* Popular Destinations */}
+        <Container className="mb-5">
+          <h2 className="text-center mb-4 fw-bold">Popular Destinations</h2>
+          <Row className="g-4 justify-content-center">
+            {destinations.map((dest, idx) => (
+              <Col key={idx} xs={12} sm={6} md={4} lg={3}>
+                <Card className="h-100 shadow-lg border-0 rounded-4 overflow-hidden destination-card">
+                  <Card.Img
+                    variant="top"
+                    src={dest.img}
+                    className="destination-img"
+                  />
+                  <Card.Body className="text-center">
+                    <Card.Title className="fw-bold">{dest.title}</Card.Title>
+                  </Card.Body>
+                </Card>
+              </Col>
+            ))}
+          </Row>
+        </Container>
+
+        {/* Why Choose Us */}
+        <Container className="mt-5">
+          <h2 className="text-center mb-4 fw-bold">Why Choose Us</h2>
+          <Row className="g-4 justify-content-center">
+            {features.map((feat, idx) => (
+              <Col key={idx} xs={12} sm={6} md={3}>
+                <Card className="text-center h-100 shadow-lg p-4 rounded-4 feature-card">
+                  <div
+                    className={`feature-icon mb-3 bg-${feat.color} text-white rounded-circle d-flex align-items-center justify-content-center mx-auto`}
+                    style={{ width: "60px", height: "60px" }}
+                  >
+                    <FontAwesomeIcon icon={feat.icon} size="lg" />
+                  </div>
+                  <Card.Body>
+                    <Card.Title className="fw-bold">{feat.title}</Card.Title>
+                    <Card.Text className="text-muted">{feat.text}</Card.Text>
+                  </Card.Body>
+                </Card>
+              </Col>
+            ))}
+          </Row>
+        </Container>
+
+        {/* Our Services */}
+        <Container className="mt-5">
+          <h2 className="text-center mb-4 fw-bold">Our Services</h2>
+          <Row className="g-4 justify-content-center">
+            {services.map((service, idx) => (
+              <Col key={idx} xs={12} sm={6} md={3}>
+                <Card className="text-center h-100 shadow-lg p-4 rounded-4 service-card">
+                  <div
+                    className={`service-icon mb-3 bg-${service.color} text-white rounded-circle d-flex align-items-center justify-content-center mx-auto`}
+                    style={{ width: "60px", height: "60px" }}
+                  >
+                    <FontAwesomeIcon icon={service.icon} size="lg" />
+                  </div>
+                  <Card.Body>
+                    <Card.Title className="fw-bold">{service.title}</Card.Title>
+                    <Card.Text className="text-muted">{service.text}</Card.Text>
+                  </Card.Body>
+                </Card>
+              </Col>
+            ))}
+          </Row>
+        </Container>
+      </Container>
+    </>
+  );
 }

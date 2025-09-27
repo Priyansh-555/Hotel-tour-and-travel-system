@@ -1,71 +1,43 @@
 import React from "react";
-import c1 from "../assets/Images/image1.jpg";
-import c2 from "../assets/Images/image1.jpg";
-import c3 from "../assets/Images/image1.jpg";
-
-import "css/header.css";
-import { Navbar, Container, Button } from "react-bootstrap";
-import "bootstrap/dist/css/bootstrap.min.css";
-import "bootstrap/dist/js/bootstrap.bundle.min.js";
-
+import { Navbar, Nav, Container } from "react-bootstrap"; // <-- fixed
 import { Link } from "react-router-dom";
+import "css/header.css";
 
 function Header() {
     return (
         <>
-            <div className="container-fluid w-100 h-40p">
-                <div className="Header">
-
-                    <div id="carouselExampleIndicators" className="carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
-                        <ol className="carousel-indicators">
-                            <li data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" className="active"></li>
-                            <li data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1"></li>
-                            <li data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2"></li>
-                        </ol>
-
-                        <div className="carousel-inner">
-                            <div className="carousel-item active">
-                                <img className="d-block w-100" src={c1} alt="First slide" style={{ height: '408px', objectFit: 'cover' }} />
-                            </div>
-                            <div className="carousel-item">
-                                <img className="d-block w-100" src={c2} alt="Second slide" style={{ height: '408px', objectFit: 'cover' }} />
-                            </div>
-                            <div className="carousel-item">
-                                <img className="d-block w-100" src={c3} alt="Third slide" style={{ height: '408px', objectFit: 'cover' }} />
-                            </div>
-                        </div>
-                    </div>
-
-
-                    <div className="sub-head">
-                        <div className="container-fluid">
-                            <h1>Hotel, Tour & Trekking Booking System</h1>
-                            <Navbar bg="light" expand="lg" className="shadow-sm box-1">
-                                <Container>
-                                    {/* Brand/Logo */}
-                                    <Navbar.Brand href="/">MyWebsite</Navbar.Brand>
-
-                                    <Navbar.Toggle aria-controls="navbar-nav" />
-                                    <Navbar.Collapse id="navbar-nav" className="justify-content-end">
-                                        {/* All Buttons Instead of Nav Links */}
-                                        <div className="d-flex gap-3">
-                                            <div className="d-flex gap-4">
-                                                <Link to="/"><Button className="nav-btn btn-1">Home</Button></Link>
-                                                <Link to="/admin"><Button className="nav-btn btn-1">Admin</Button></Link>
-                                                <Link to="..."><Button className="nav-btn btn-2">Hotels</Button></Link>
-                                                <Link to="..."><Button className="nav-btn btn-3">Treaks</Button></Link>
-                                                <Link to="/signup"><Button className="nav-btn btn-4">Signup</Button></Link>
-                                                <Link to="/Login"><Button className="nav-btn btn-5">Login</Button></Link>
-                                            </div>
-
-                                        </div>
-                                    </Navbar.Collapse>
-                                </Container>
-                            </Navbar>
-                        </div>
-                    </div>
-                </div>
+            {/* Top Bar */}
+            <div className="top-bar d-flex justify-content-between align-items-center px-3 py-1">
+                <div>Call Us: +91 9876543210</div>
+                <div>info@mywebsite.com</div>
             </div>
+
+            {/* Navbar */}
+            <Navbar
+                bg="primary"
+                expand="lg"
+                variant="dark"
+                className="shadow-sm"
+                style={{ position: "fixed", top: 0, width: "100%", zIndex: 1000 }}
+            >
+                <Container>
+                    {/* Brand / Logo */}
+                    <i className="fas fa-plane-departure me-2"></i>
+                    <Navbar.Brand as={Link} to="/">GoExplore</Navbar.Brand>
+
+                    <Navbar.Toggle aria-controls="navbar-nav" />
+                    <Navbar.Collapse id="navbar-nav" className="justify-content-end">
+                        <Nav className="d-flex gap-3 flex-wrap text-white">
+                            <Nav.Link as={Link} to="/">Home</Nav.Link>
+                            <Nav.Link as={Link} to="/hotels">Hotels</Nav.Link>
+                            <Nav.Link as={Link} to="/treks">Treks</Nav.Link>
+                            <Nav.Link as={Link} to="/signup">Signup</Nav.Link>
+                            <Nav.Link as={Link} to="/login">Login</Nav.Link>
+                        </Nav>
+                    </Navbar.Collapse>
+                </Container>
+            </Navbar>
+
         </>
     );
 }

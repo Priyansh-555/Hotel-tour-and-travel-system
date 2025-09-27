@@ -6,6 +6,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { loginUser, resetAuth } from "@/redux/authSlice";
 import Swal from "sweetalert2";
 import "css/login.css";
+import Header from "@/Components/Header.jsx";
 
 export default function LogIn() {
   const [formData, setFormData] = useState({
@@ -18,6 +19,10 @@ export default function LogIn() {
 
   const { loading, error, user, success } = useSelector((state) => state.auth);
 
+  // Handle input changes
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
 
   // Handle form submit
   const handleSubmit = (e) => {
@@ -28,12 +33,22 @@ export default function LogIn() {
   // Side effects: success/error handling
   useEffect(() => {
     if (success && user) {
-      Swal.fire({
-        icon: "success",
-        title: "Login Successful ✅",
-        text: `Welcome back, ${user.username || "User"}!`,
-      });
-      navigate("/"); // redirect to home (or dashboard)
+      if(user.role === "admin"){
+        Swal.fire({
+          icon: "success",
+          title: "Admin Login Successful ✅",
+          text: `Welcome back, Admin ${user.username || "Admin"}!`,
+        });
+        navigate("/admin")
+      }
+      else{
+        Swal.fire({
+          icon: "success",
+          title: "Login Successful ✅",
+          text: `Welcome back, ${user.username || "User"}!`,
+        });
+         navigate("/")
+      }
       dispatch(resetAuth()); // reset state after handling
     }
 
@@ -48,26 +63,30 @@ export default function LogIn() {
   }, [success, error, user, navigate, dispatch]);
 
   return (
+    <>
+
+    <Header/>
+
     <div className="login-page">
       <Card className="login-box">
         <Card.Body>
-          <Card.Title className="text-center mb-4">Login</Card.Title>
+          <Card.Title className="text-center w-100 mb-1">LOGIN</Card.Title>
 
           <Form onSubmit={handleSubmit}>
-            <Form.Group className="mb-3" controlId="formUsername">
-              <Form.Label>Email:</Form.Label>
+            <Form.Group className="mb-3" controlId="formEmail">
+              <Form.Label className="fw-bold">Email:</Form.Label>
               <Form.Control
                 type="email"
                 name="email"
                 value={formData.email}
                 onChange={handleChange}
-                placeholder="Enter User Name"
+                placeholder="Enter Email"
                 required
               />
             </Form.Group>
 
             <Form.Group className="mb-3" controlId="formPassword">
-              <Form.Label>Password</Form.Label>
+              <Form.Label className="fw-bold">Password</Form.Label>
               <Form.Control
                 type="password"
                 name="password"
@@ -81,14 +100,14 @@ export default function LogIn() {
             <Button
               type="submit"
               variant="primary"
-              className="btn w-100 mb-2"
+              className="w-100 mb-2"
               disabled={loading}
             >
               {loading ? <Spinner animation="border" size="sm" /> : "Login"}
             </Button>
 
             <div className="d-flex justify-content-between">
-              <a href="#">Forget Password?</a>
+              <a href="#">Forgot Password?</a>
             </div>
 
             <p className="mt-3 text-center">
@@ -98,5 +117,6 @@ export default function LogIn() {
         </Card.Body>
       </Card>
     </div>
+    </>
   );
 }

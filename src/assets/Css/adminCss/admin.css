@@ -1,0 +1,46 @@
+.sidebar {
+  width: 290px;
+  transition: width 0.3s ease;
+
+  position: fixed;    /* keep sidebar fixed */
+  top: 0;             /* start at the top */
+  left: 0;            /* align to left */
+  height: 100vh;      /* full viewport height */
+  overflow-y: auto;   /* allow scrolling inside sidebar if content overflows */
+  z-index: 1000;      /* stay above main content */
+}
+
+/* Keep your existing collapsed behavior */
+.sidebar.collapsed {
+  width: 70px;
+}
+
+/* Sidebar links */
+.sidebar-link {
+  padding: 10px 15px;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.sidebar-link:hover {
+  background-color: #495057;
+  color: #ffc107 !important; /* yellow/golden hover */
+}
+
+.sidebar-link.active {
+  background-color: #343a40;
+  font-weight: bold;
+}
+
+/* Adjust main content to avoid overlay */
+.flex-grow-1 {
+  margin-left: 290px; /* same as sidebar width */
+  transition: margin-left 0.3s ease;
+}
+
+/* If sidebar is collapsed, push content less */
+.sidebar.collapsed + .flex-grow-1 {
+  margin-left: 70px;
+}

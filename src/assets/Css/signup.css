@@ -3,7 +3,6 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
     font-family: Arial, sans-serif;
     background-image: url("../Images/image.webp"); /* same bg image */
     background-size: cover;
@@ -35,4 +34,3 @@
     color: black;
     font-size: 15px;
   }
-  
