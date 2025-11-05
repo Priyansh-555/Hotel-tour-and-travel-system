@@ -17,4 +17,11 @@ export default defineConfig({
       'image' : path.resolve(__dirname, './src/assets/Images')
     },
   },
+  server: {
+    port:5000,
+    proxy:{},
+    allowedHosts: [
+      "f3902a6b0bee.ngrok-free.app"
+    ]
+  }
 })

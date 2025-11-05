@@ -1,7 +1,7 @@
 import React from "react";
 import { Card, Table, Button, Container, Row, Col } from "react-bootstrap";
 
-const HotelManagement = () => {
+const HotelManager = () => {
   return (
     <div className="p-4" style={{ backgroundColor: "#f8f9fa", minHeight: "100vh" }}>
       {/* Stats Cards */}
@@ -84,5 +84,5 @@ const HotelManagement = () => {
   );
 };
 
-export default HotelManagement;
+export default HotelManager;
 

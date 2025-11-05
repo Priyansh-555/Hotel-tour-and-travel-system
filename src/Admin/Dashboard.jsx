@@ -1,10 +1,10 @@
 // src/Admin/Dashboard.jsx
 import { Outlet, Link, useNavigate } from "react-router-dom";
 import React, { useState } from "react";
+import Swal from "sweetalert2";
 
-import Home from "pages/Homepage.jsx";
 import Booking from "./Bookings.jsx";
-import HotelManagement from "./HotelManagement.jsx";
+import HotelManager from "./HotelManager.jsx";
 import Payments from "./Payments.jsx";
 import Settings from "./Settings.jsx";
 import Support from "./Support.jsx";
@@ -20,10 +20,22 @@ function Dashboard() {
 
   // Logout function
   const handleLogout = () => {
-    localStorage.removeItem("token"); // Clear token
-    localStorage.removeItem("user");  // Clear user data
-    navigate("/");                    // Redirect to home page
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    navigate("/");
+  
+    // Delay SweetAlert slightly so it appears after navigation
+    setTimeout(() => {
+      Swal.fire({
+        title: "Logout Successful!",
+        text: "Admin logged out successfully.",
+        icon: "success",
+        showConfirmButton: false,
+        timer: 2000,
+      });
+    }, 100);
   };
+  
 
   return (
     <div className="d-flex">
@@ -33,10 +45,8 @@ function Dashboard() {
         style={{ minHeight: "100vh" }}
       >
         <div className="d-flex sidebar-header p-3 text-center border-bottom">
-          <a href="/" style={{ textDecoration: "none", color: "inherit" }}>
             <i className="fas fa-plane-departure me-2"></i>
             <strong>GoExplore</strong>
-          </a>
         </div>
 
         <ul className="list-unstyled mt-3">
@@ -58,7 +68,7 @@ function Dashboard() {
                 }`}
             >
               <i className="fas fa-hotel me-2"></i>
-              <span>Hotels Management</span>
+              <span>Hotels Managers</span>
             </Link>
           </li>
 
@@ -223,3 +233,9 @@ function Dashboard() {
 }
 
 export default Dashboard;
+
+
+
+
+
+

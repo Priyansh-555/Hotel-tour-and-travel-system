@@ -7,7 +7,7 @@ export const fetchUsers = createAsyncThunk(
   async (_, { getState, rejectWithValue }) => {
     try {
       const token = getState().auth.user?.token; // get token from auth slice
-      const res = await fetch(`${import.meta.env.VITE_API_URL}/api/users`, {
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/users`, {
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${token}`, // pass token for protected route

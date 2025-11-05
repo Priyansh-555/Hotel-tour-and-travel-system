@@ -1,0 +1,151 @@
+/* ===============================
+   Booking Page Styling
+   =============================== */
+
+   .booking-page {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    background-color: #f0f8ff;
+  }
+  
+  .booking-page:hover {
+    transform: translateY(-3px);
+  }
+  
+  /* Page Title */
+  .booking-page h2 {
+    color: #0d6efd;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 25px;
+  }
+  
+  /* Room Summary */
+  .room-summary {
+    background: #f8f9fa;
+    border-left: 4px solid #0d6efd;
+    border-radius: 10px;
+    padding: 15px 20px;
+    margin-bottom: 25px;
+  }
+  
+  .room-summary h4 {
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #333;
+  }
+  
+  .room-summary p {
+    margin: 0;
+    color: #555;
+    font-size: 0.95rem;
+  }
+  
+  /* Labels */
+  .booking-form label {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #333;
+    margin-bottom: 5px;
+    display: block;
+  }
+  
+  /* Input fields */
+  .booking-form input,
+  .booking-form select {
+    border: 1px solid #ced4da;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 0.95rem;
+    transition: all 0.2s ease-in-out;
+  }
+  
+  .booking-form input:focus,
+  .booking-form select:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 4px rgba(13, 110, 253, 0.3);
+    outline: none;
+  }
+  
+  /* Guest Details Card */
+  .guest-details {
+    background: #fdfdfd;
+    border-radius: 15px;
+    border: 1px solid #e2e6ea;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: 0.3s;
+  }
+  
+  .guest-details:hover {
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  .guest-details h6 {
+    font-weight: 600;
+    color: #0d6efd;
+    margin-bottom: 15px;
+  }
+  
+  /* Button Styling */
+  .booking-form .btn-primary {
+    font-weight: 600;
+    padding: 12px 0;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #007bff 0%, #0056d2 100%);
+    border: none;
+    transition: all 0.3s ease;
+  }
+  
+  .booking-form .btn-primary:hover {
+    background: linear-gradient(90deg, #0056d2 0%, #003c99 100%);
+    transform: scale(1.02);
+  }
+  
+  /* Mobile Responsiveness */
+  @media (max-width: 768px) {
+    .booking-page {
+      padding: 20px;
+      border-radius: 15px;
+    }
+  
+    .booking-page h2 {
+      font-size: 1.4rem;
+    }
+  
+    .guest-details h6 {
+      font-size: 1rem;
+    }
+  
+    .booking-form input,
+    .booking-form select {
+      font-size: 0.9rem;
+      padding: 8px 10px;
+    }
+  
+    .booking-form .btn-primary {
+      font-size: 0.95rem;
+    }
+  }
+  
+  /* Subtle Animation */
+  .booking-page,
+  .guest-details {
+    animation: fadeIn 0.6s ease-in-out;
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  

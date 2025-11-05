@@ -1,4 +1,5 @@
 import Header from "@/Components/Header.jsx";
+import Footer from "@/Components/Footer.jsx";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faThumbsUp, faStar, faMoneyBill, faGlobe, faPlane, faHotel, faUmbrellaBeach, faRoute } from "@fortawesome/free-solid-svg-icons";
 
@@ -11,7 +12,6 @@ import bali from "image/bali.jpeg";
 
 import "css/homepage.css";
 import { Carousel } from "react-bootstrap";
-
 
 export default function HomePage() {
   const destinations = [
@@ -40,7 +40,7 @@ export default function HomePage() {
       <Header />
 
       {/* Carousel Section */}
-      <Container fluid className="mb-3 mt-3">
+      <Container-fluid className="mb-3 mt-3">
         <Carousel>
           {destinations.map((dest, idx) => (
             <Carousel.Item key={idx}>
@@ -57,7 +57,7 @@ export default function HomePage() {
             </Carousel.Item>
           ))}
         </Carousel>
-      </Container>
+      </Container-fluid>
 
       <Container fluid className="py-5 bg-light">
         {/* Popular Destinations */}
@@ -127,6 +127,12 @@ export default function HomePage() {
           </Row>
         </Container>
       </Container>
+
+
+        {/* footer */}
+        <container-fluid>
+          <Footer />
+        </container-fluid>
     </>
   );
 }
